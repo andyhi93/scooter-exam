@@ -1,0 +1,226 @@
+/* ===== 基本設定 ===== */
+:root {
+  --ink: #111;
+  --muted: #555;
+  --line: #999;
+  --bg: #eef0f3;
+  --panel: #fff;
+  --accent: #1d4ed8;
+  --font-print: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC",
+    "PMingLiU", "新細明體", "MingLiU", "Songti TC", serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", "PingFang TC",
+    "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+
+/* ===== 網頁介面（螢幕） ===== */
+.site-header, .panel, .site-footer {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 16px;
+}
+.site-header h1 { font-size: 1.5rem; margin: 8px 0 4px; }
+.lead { margin: 0; color: var(--muted); }
+
+.panel {
+  background: var(--panel);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  margin-bottom: 24px;
+}
+.panel h2 { font-size: 1.15rem; margin: 0 0 12px; }
+
+.field { margin-bottom: 12px; }
+.label { display: block; font-weight: 600; margin-bottom: 4px; }
+.choice { display: block; padding: 4px 0; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.row .field { flex: 1 1 120px; }
+
+input[type=number], input[type=text], select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 320px;
+  background: #fff;
+}
+input[type=checkbox], input[type=radio] { width: 1.1em; height: 1.1em; vertical-align: -2px; }
+
+button {
+  font: inherit;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid #888;
+  background: #f6f6f6;
+  cursor: pointer;
+  min-height: 44px;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+.reproduce { margin-top: 16px; }
+.reproduce summary { cursor: pointer; font-weight: 600; }
+.reproduce form { margin-top: 8px; }
+.inline { display: flex; gap: 8px; flex-wrap: wrap; }
+.inline input { flex: 1 1 200px; }
+
+.status { min-height: 1.6em; margin: 12px 0 0; color: var(--accent); }
+.status.error { color: #b91c1c; }
+.hint { font-size: .875rem; color: var(--muted); margin: 8px 0 0; }
+
+.site-footer { font-size: .875rem; color: var(--muted); padding-bottom: 32px; }
+.site-footer p { margin: 4px 0; }
+
+/* ===== 試卷（螢幕預覽 = A4 紙張） ===== */
+#output { padding: 0 16px; }
+
+.sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto 24px;
+  padding: 14mm 14mm 12mm;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  font-family: var(--font-print);
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000;
+}
+
+.paper-head {
+  border-bottom: 1.5pt solid #000;
+  padding-bottom: 3mm;
+  margin-bottom: 4mm;
+}
+.paper-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+.paper-title { font-size: 17pt; font-weight: 700; margin: 0; letter-spacing: .05em; }
+.paper-code { font-family: ui-monospace, "Consolas", monospace; font-size: 10pt; white-space: nowrap; }
+.paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 8mm;
+  margin-top: 2mm;
+  font-size: 11pt;
+}
+.paper-meta .blank {
+  display: inline-block;
+  min-width: 32mm;
+  border-bottom: .8pt solid #000;
+}
+.paper-meta .blank.short { min-width: 18mm; }
+.paper-note { font-size: 9.5pt; margin-top: 1.5mm; color: #000; }
+
+.questions { list-style: none; margin: 0; padding: 0; }
+
+.q {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  padding: 1.6mm 0;
+  border-bottom: .4pt dotted #bbb;
+  display: flow-root;
+}
+.q:last-child { border-bottom: none; }
+
+.q-stem { display: flex; gap: 1.5mm; }
+.q-bracket { white-space: nowrap; flex: none; }
+.q-num { flex: none; font-weight: 700; min-width: 2.2em; text-align: right; }
+.q-text { flex: 1; }
+
+.q-body { display: flex; gap: 4mm; align-items: flex-start; padding-left: 4.8em; }
+.q-options {
+  flex: 1;
+  margin: .5mm 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6mm;
+}
+.q-options li { break-inside: avoid; }
+.q-options.stacked { flex-direction: column; }
+
+.q-figure { flex: none; margin: 0; }
+.q-figure img {
+  display: block;
+  max-width: 62mm;
+  max-height: 42mm;
+  width: auto;
+  height: auto;
+  border: .4pt solid #ccc;
+}
+
+.paper-foot {
+  margin-top: 4mm;
+  padding-top: 2mm;
+  border-top: .6pt solid #000;
+  font-size: 9pt;
+}
+
+/* ===== 答案卷 ===== */
+.answer-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11pt;
+  text-align: center;
+}
+.answer-table th, .answer-table td {
+  border: .6pt solid #000;
+  padding: 1.2mm .5mm;
+}
+.answer-table th { background: #eee; font-weight: 700; }
+.answer-table td.ans { font-weight: 700; font-size: 13pt; }
+.answer-table .orig { display: block; font-size: 7.5pt; font-weight: 400; color: #333; }
+
+.answer-summary { margin-top: 4mm; font-size: 10.5pt; }
+.answer-summary table { border-collapse: collapse; margin-top: 1mm; }
+.answer-summary td, .answer-summary th { border: .6pt solid #000; padding: .8mm 3mm; }
+
+/* ===== 列印 ===== */
+@page { size: A4 portrait; margin: 12mm 13mm; }
+
+@media print {
+  html, body { background: #fff; }
+  .no-print { display: none !important; }
+  #output { padding: 0; }
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .answer-table th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: #000; text-decoration: none; }
+}
+
+/* ===== 手機 ===== */
+@media screen and (max-width: 640px) {
+  .site-header h1 { font-size: 1.25rem; }
+  #output { padding: 0 8px; }
+  .sheet { padding: 6mm 4mm; min-height: 0; font-size: 11pt; }
+  .q-body { padding-left: 1em; flex-direction: column; }
+  .q-figure img { max-width: 100%; }
+}

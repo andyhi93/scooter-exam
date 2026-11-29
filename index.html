@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>機車筆試紙本模擬考</title>
+  <meta name="description" content="從新制機車筆試題庫隨機抽題，產生可列印的模擬試卷與答案卷。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <h1>機車筆試紙本模擬考產生器</h1>
+    <p class="lead">從新制機車筆試題庫（2026/1/30 起適用）隨機抽題，產生 A4 試卷與答案卷，可直接列印或另存為 PDF。</p>
+  </header>
+
+  <main>
+    <section class="panel no-print" aria-labelledby="settings-title">
+      <h2 id="settings-title">抽題設定</h2>
+      <form id="settings" autocomplete="off">
+        <div class="field">
+          <span class="label">模式</span>
+          <label class="choice"><input type="radio" name="mode" value="F" checked> 仿正式考試（依官方分類比例）</label>
+          <label class="choice"><input type="radio" name="mode" value="C"> 單一分類練習</label>
+        </div>
+
+        <div class="field" id="category-field" hidden>
+          <label class="label" for="category">分類</label>
+          <select id="category"></select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="count">題數</label>
+            <input id="count" type="number" min="1" max="200" value="50" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label class="label" for="copies">份數</label>
+            <input id="copies" type="number" min="1" max="20" value="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="choice"><input id="shuffle" type="checkbox"> 打亂選項順序（預設不打亂，與官方一致）</label>
+          <label class="choice"><input id="with-answers" type="checkbox" checked> 附答案卷</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">產生試卷</button>
+          <button type="button" id="print-btn" disabled>列印／另存 PDF</button>
+        </div>
+      </form>
+
+      <details class="reproduce">
+        <summary>用代碼重現試卷</summary>
+        <form id="code-form" autocomplete="off">
+          <label class="label" for="code-input">試卷代碼（印在每份試卷右上角）</label>
+          <div class="inline">
+            <input id="code-input" type="text" placeholder="例如 F50N-7KQ2MX-1" spellcheck="false" autocapitalize="characters">
+            <button type="submit">重現</button>
+          </div>
+        </form>
+      </details>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="hint">列印時請在瀏覽器列印視窗選擇 A4、縮放 100%，取消「頁首及頁尾」；要存檔就把印表機選成「另存為 PDF」。</p>
+    </section>
+
+    <div id="output"></div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <p>題目來源為交通部公路局公告之機車筆試題庫，本網站僅供練習使用，以官方公告為準。</p>
+    <p>危險感知「影片題」無法以紙本呈現，已自動排除；請另外到<a href="https://www.mvdis.gov.tw/" rel="noopener">監理服務網</a>線上模擬考練習。</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
