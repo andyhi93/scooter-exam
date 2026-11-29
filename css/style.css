@@ -81,6 +81,12 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .status.error { color: #b91c1c; }
 .hint { font-size: .875rem; color: var(--muted); margin: 8px 0 0; }
 
+.notice { border-left: 4px solid var(--accent); }
+.notice h2 { font-size: 1.05rem; margin: 0 0 4px; }
+.notice p { margin: 0 0 4px; }
+.notice ul { margin: 0; padding-left: 1.25em; }
+.notice li { margin: 2px 0; }
+
 .site-footer { font-size: .875rem; color: var(--muted); padding-bottom: 32px; }
 .site-footer p { margin: 4px 0; }
 

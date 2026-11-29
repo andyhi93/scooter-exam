@@ -13,13 +13,23 @@
     <p class="lead">從新制機車筆試題庫（2026/1/30 起適用）隨機抽題，產生 A4 試卷與答案卷，可直接列印或另存為 PDF。</p>
   </header>
 
+  <aside class="panel notice no-print" aria-labelledby="hazard-title">
+    <h2 id="hazard-title">危險感知能力題請上網練習</h2>
+    <p>正式筆試 50 題中有 15 題是「危險感知能力」題，要看影片或圖片作答，考場也是上機作答，所以這裡的紙本試卷不收錄（仿正式考試只出其餘 35 題）。這部分請用官方網站練習：</p>
+    <ul>
+      <li><a href="https://www.mvdis.gov.tw/m3-simulator-drv/index" target="_blank" rel="noopener">監理服務網｜駕照線上模擬測驗</a>：新制筆試模擬考，含危險感知影片題</li>
+      <li><a href="https://www.mvdis.gov.tw/m3-emv-trn/exm/hazardPerception/goInfo" target="_blank" rel="noopener">監理服務網｜機車危險感知影片專區</a></li>
+      <li><a href="https://hpt.thb.gov.tw/reserve/index" target="_blank" rel="noopener">公路局｜機車危險感知教育平台</a>：考照前須先完成的危險感知教育</li>
+    </ul>
+  </aside>
+
   <main>
     <section class="panel no-print" aria-labelledby="settings-title">
       <h2 id="settings-title">抽題設定</h2>
       <form id="settings" autocomplete="off">
         <div class="field">
           <span class="label">模式</span>
-          <label class="choice"><input type="radio" name="mode" value="F" checked> 仿正式考試（依官方分類比例）</label>
+          <label class="choice"><input type="radio" name="mode" value="F" checked> 仿正式考試（依官方題數：12／12／11 題）</label>
           <label class="choice"><input type="radio" name="mode" value="C"> 單一分類練習</label>
         </div>
 
@@ -31,7 +41,7 @@
         <div class="row">
           <div class="field">
             <label class="label" for="count">題數</label>
-            <input id="count" type="number" min="1" max="200" value="50" inputmode="numeric">
+            <input id="count" type="number" min="1" max="200" value="35" inputmode="numeric">
           </div>
           <div class="field">
             <label class="label" for="copies">份數</label>
@@ -55,7 +65,7 @@
         <form id="code-form" autocomplete="off">
           <label class="label" for="code-input">試卷代碼（印在每份試卷右上角）</label>
           <div class="inline">
-            <input id="code-input" type="text" placeholder="例如 F50N-7KQ2MX-1" spellcheck="false" autocapitalize="characters">
+            <input id="code-input" type="text" placeholder="例如 F35N-7KQ2MX-1" spellcheck="false" autocapitalize="characters">
             <button type="submit">重現</button>
           </div>
         </form>
@@ -70,7 +80,7 @@
 
   <footer class="site-footer no-print">
     <p>題目來源為交通部公路局公告之機車筆試題庫，本網站僅供練習使用，以官方公告為準。</p>
-    <p>危險感知「影片題」無法以紙本呈現，已自動排除；請另外到<a href="https://www.mvdis.gov.tw/" rel="noopener">監理服務網</a>線上模擬考練習。</p>
+    <p>危險感知能力題需要影片或圖片，不收錄於紙本；請到<a href="https://www.mvdis.gov.tw/m3-simulator-drv/index" target="_blank" rel="noopener">監理服務網駕照線上模擬測驗</a>練習。</p>
   </footer>
 
   <script src="js/app.js"></script>

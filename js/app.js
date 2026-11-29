@@ -2,24 +2,25 @@
  * 純前端：讀取 data/questions.json，用可重現的亂數種子抽題，產生可列印試卷。
  *
  * 試卷代碼格式：<模式><題數><選項>-<種子>-<份次>
- *   模式：F = 仿正式考試；A/B/C/D = 單一分類（依 CATEGORIES 順序）
+ *   模式：F = 仿正式考試；A/B/C = 單一分類（依 CATEGORIES 順序）
  *   選項：N = 不打亂選項；S = 打亂選項
- *   例：F50N-7KQ2MX-1  → 仿正式、50 題、不打亂、種子 7KQ2MX、第 1 份
+ *   例：F35N-7KQ2MX-1  → 仿正式、35 題、不打亂、種子 7KQ2MX、第 1 份
  * 同一組種子產生的多份試卷彼此不重複；重現第 k 份時會依序重算第 1～k 份，結果與當初完全相同。
  */
 (() => {
   'use strict';
 
-  // 官方分類（順序固定，代碼字母 A～D 依此順序）與正式考試配分比例。
-  // 比例來源：公路局新制說明（正確觀念與態度 24%、主動停讓文化 24%、安全駕駛能力 22%、危險感知能力 30%）
+  // 官方分類（順序固定，代碼字母 A～C 依此順序）與正式考試題數。
+  // 正式考試 50 題：正確觀念與態度 12、主動停讓文化 12、安全駕駛能力 11、危險感知能力 15。
+  // 危險感知能力題需看影片／圖片，本來就是上機作答，紙本不收錄，改在網頁提供官方練習連結。
   const CATEGORIES = [
-    { key: 'A', name: '正確觀念與態度', ratio: 0.24 },
-    { key: 'B', name: '主動停讓文化',   ratio: 0.24 },
-    { key: 'C', name: '安全駕駛能力',   ratio: 0.22 },
-    { key: 'D', name: '危險感知能力',   ratio: 0.30 },
+    { key: 'A', name: '正確觀念與態度', ratio: 12 / 35 },
+    { key: 'B', name: '主動停讓文化',   ratio: 12 / 35 },
+    { key: 'C', name: '安全駕駛能力',   ratio: 11 / 35 },
   ];
+  const OFFICIAL_PAPER_COUNT = 35; // 正式考試中紙本可練習的題數（50 − 危險感知 15）
   const SEED_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // 去掉易混淆的 0/O/1/I/L
-  const CODE_RE = /^([FABCD])(\d{1,3})([NS])-([2-9A-HJKMNP-Z]{6})-(\d{1,2})$/;
+  const CODE_RE = /^([FABC])(\d{1,3})([NS])-([2-9A-HJKMNP-Z]{6})-(\d{1,2})$/;
   const MAX_COUNT = 200;
   const MAX_COPIES = 20;
 
@@ -217,7 +218,8 @@
         el('span', {}, '姓名 ', el('span', { class: 'blank' })),
         el('span', {}, '分數 ', el('span', { class: 'blank short' }))),
       el('div', { class: 'paper-note',
-        text: `${modeLabel(cfg)}｜單選題 ${n} 題，${ptsText}${n === 50 ? '，85 分及格' : ''}。請將答案代號填入題號前的括號內。` }));
+        text: `${modeLabel(cfg)}｜單選題 ${n} 題，${ptsText}。請將答案代號填入題號前的括號內。`
+          + (cfg.mode === 'F' && n === OFFICIAL_PAPER_COUNT ? '正式考試另有危險感知能力 15 題（上機作答），合計 50 題、85 分及格。' : '') }));
 
     const list = el('ol', { class: 'questions' });
     paper.items.forEach((it, i) => {
@@ -237,7 +239,7 @@
     });
 
     const foot = el('footer', { class: 'paper-foot',
-      text: '題目來源：交通部公路局公告機車筆試題庫，僅供練習。危險感知影片題請至監理服務網線上模擬考練習。' });
+      text: '題目來源：交通部公路局公告機車筆試題庫，僅供練習。危險感知能力題請至監理服務網「駕照線上模擬測驗」練習：www.mvdis.gov.tw/m3-simulator-drv/index' });
 
     return el('article', { class: 'sheet paper' }, head, list, foot);
   }
@@ -300,7 +302,7 @@
     };
     return {
       mode: mode === 'F' ? 'F' : $('#category').value,
-      count: clamp($('#count').value, 1, MAX_COUNT, 50),
+      count: clamp($('#count').value, 1, MAX_COUNT, OFFICIAL_PAPER_COUNT),
       copies: clamp($('#copies').value, 1, MAX_COPIES, 1),
       shuffle: $('#shuffle').checked,
       withAnswers: $('#with-answers').checked,
@@ -321,7 +323,7 @@
     $('#copies').value = f.copies;
     const size = poolSize(f.mode);
     if (f.count > size) {
-      setStatus(`這個範圍只有 ${size} 題可用（已排除影片題），請把題數調低。`, true);
+      setStatus(`這個範圍只有 ${size} 題可用，請把題數調低。`, true);
       return;
     }
     const cfg = { mode: f.mode, count: f.count, shuffle: f.shuffle, seed: newSeed() };
@@ -336,7 +338,7 @@
   function reproduce(code) {
     const c = decodeCode(code);
     if (!c) {
-      setStatus('代碼格式不正確，應類似「F50N-7KQ2MX-1」。', true);
+      setStatus('代碼格式不正確，應類似「F35N-7KQ2MX-1」。', true);
       return false;
     }
     if (c.count > poolSize(c.mode)) {
@@ -377,19 +379,17 @@
       const res = await fetch('data/questions.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      // 影片題紙本無法作答，一律排除
-      state.bank = data.questions.filter((q) => !q.video);
+      // 只收紙本分類；影片題（萬一題庫有）也排除
+      const names = new Set(CATEGORIES.map((c) => c.name));
+      state.bank = data.questions.filter((q) => !q.video && names.has(q.category));
       for (const c of CATEGORIES) state.byCategory.set(c.name, []);
-      for (const q of state.bank) {
-        if (!state.byCategory.has(q.category)) state.byCategory.set(q.category, []);
-        state.byCategory.get(q.category).push(q);
-      }
+      for (const q of state.bank) state.byCategory.get(q.category).push(q);
       Array.from(sel.options).forEach((o) => {
         const c = CATEGORIES.find((x) => x.key === o.value);
         o.textContent = `${c.name}（${state.byCategory.get(c.name).length} 題）`;
       });
-      const videos = data.questions.length - state.bank.length;
-      setStatus(`題庫已載入：共 ${data.questions.length} 題，排除影片題 ${videos} 題，可抽 ${state.bank.length} 題。`);
+      const skipped = data.questions.length - state.bank.length;
+      setStatus(`題庫已載入：可抽 ${state.bank.length} 題${skipped ? `（另有 ${skipped} 題不適合紙本，已排除）` : ''}。`);
     } catch (err) {
       setStatus(`題庫載入失敗（${err.message}）。若是直接開啟本機檔案，請改用本機伺服器，例如 python3 -m http.server。`, true);
       return;
