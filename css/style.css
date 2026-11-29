@@ -150,6 +150,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .q-bracket { white-space: nowrap; flex: none; }
 .q-num { flex: none; font-weight: 700; min-width: 2.2em; text-align: right; }
 .q-text { flex: 1; }
+.q-text.see-figure { color: var(--muted); }
 
 .q-body { display: flex; gap: 4mm; align-items: flex-start; padding-left: 4.8em; }
 .q-options {
@@ -167,8 +168,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .q-figure { flex: none; margin: 0; }
 .q-figure img {
   display: block;
-  max-width: 62mm;
-  max-height: 42mm;
+  max-width: 34mm;
+  max-height: 30mm;
   width: auto;
   height: auto;
   border: .4pt solid #ccc;

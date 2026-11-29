@@ -206,7 +206,7 @@
   function renderPaper(paper, cfg, total) {
     const n = paper.items.length;
     const pts = 100 / n;
-    const ptsText = Number.isInteger(pts) ? `每題 ${pts} 分` : `共 ${n} 題`;
+    const ptsText = Number.isInteger(pts) ? `，每題 ${pts} 分` : '';
 
     const head = el('header', { class: 'paper-head' },
       el('div', { class: 'paper-title-row' },
@@ -218,7 +218,7 @@
         el('span', {}, '姓名 ', el('span', { class: 'blank' })),
         el('span', {}, '分數 ', el('span', { class: 'blank short' }))),
       el('div', { class: 'paper-note',
-        text: `${modeLabel(cfg)}｜單選題 ${n} 題，${ptsText}。請將答案代號填入題號前的括號內。`
+        text: `${modeLabel(cfg)}｜單選題 ${n} 題${ptsText}。請將答案代號填入題號前的括號內。`
           + (cfg.mode === 'F' && n === OFFICIAL_PAPER_COUNT ? '正式考試另有危險感知能力 15 題（上機作答），合計 50 題、85 分及格。' : '') }));
 
     const list = el('ol', { class: 'questions' });
@@ -234,7 +234,10 @@
         el('div', { class: 'q-stem' },
           el('span', { class: 'q-bracket', text: '(　　)' }),
           el('span', { class: 'q-num', text: `${i + 1}.` }),
-          el('span', { class: 'q-text', text: it.q.question })),
+          // 標誌題的題目就是附圖，官方檔案沒有文字題幹
+          it.q.question
+            ? el('span', { class: 'q-text', text: it.q.question })
+            : el('span', { class: 'q-text see-figure', text: '（請看圖作答）' })),
         el('div', { class: 'q-body' }, opts, fig)));
     });
 
